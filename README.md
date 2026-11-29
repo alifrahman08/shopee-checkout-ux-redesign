@@ -1,231 +1,184 @@
-# Shopee Checkout UX Redesign 🛍️
-> **Tugas Rekayasa Interaksi — Worksheet 12: Wireframe & Interactive Prototype**
-
-🌐 **Live Demo (Vercel)**: [https://shopee-checkout-ux-redesign.vercel.app](https://shopee-checkout-ux-redesign.vercel.app)
-
-Proyek ini adalah prototipe antarmuka dan interaksi pengguna (UI/UX) web interaktif yang merancang ulang alur checkout Shopee. Fokus inovasi utama adalah memecahkan kebingungan pengguna dalam memeriksa dan memastikan rincian pembayaran serta total akhir yang harus dibayar.
-
----
-
-## 📑 Daftar Isi
-1. [Latar Belakang & Masalah UX](#-latar-belakang--masalah-ux)
-2. [Solusi Desain Rekayasa Interaksi](#-solusi-desain-rekayasa-interaksi)
-3. [Alur Pengguna (User Flow)](#-alur-pengguna-user-flow)
-4. [Penjelasan 5 Layar Utama](#-penjelasan-5-layar-utama)
-5. [Fitur Interaktif & Logika Perhitungan](#-fitur-interaktif--logika-perhitungan)
-6. [Teknologi yang Digunakan](#-teknologi-yang-digunakan)
-7. [Panduan Menjalankan Proyek](#-panduan-menjalankan-proyek)
-8. [Dokumentasi Tambahan](#-dokumentasi-tambahan)
+# Product Requirements Document (PRD) & Prototype 🛍️
+# Shopee Checkout UX Redesign — Worksheet 12
+> **Mata Kuliah**: Rekayasa Interaksi (Human-Computer Interaction)  
+> **Tahap Progres**: PRD + UX Skill + Interactive Prototype  
+> **Repository GitHub**: [https://github.com/alifrahman08/shopee-checkout-ux-redesign](https://github.com/alifrahman08/shopee-checkout-ux-redesign)  
+> **Live Web Deployment**: [https://shopee-checkout-ux-redesign.vercel.app](https://shopee-checkout-ux-redesign.vercel.app)  
 
 ---
 
-## 🎯 Latar Belakang & Masalah UX
-
-### UX Problem (Pain Point):
-Pada aplikasi e-commerce konvensional seperti Shopee, proses checkout seringkali membebani kognitif pengguna (*cognitive overload*):
-- **Ketidakpastian Total Biaya**: Pengguna harus berulang kali melakukan verifikasi (*double-checking*) harga produk, ongkos kirim kurir, potongan voucher toko vs voucher Shopee, tukar koin, serta biaya layanan/penanganan.
-- **Biaya Tersembunyi (*Hidden/Surprise Fees*)**: Biaya layanan aplikasi dan biaya penanganan metode pembayaran sering kali muncul mendadak tanpa transparansi perhitungan.
-- **Sulit Memahami Potongan Voucher**: Pengguna kesulitan membedakan apakah voucher yang digunakan adalah voucher gratis ongkir atau diskon produk, serta berapa nilai riil penghematannya.
-
----
-
-## 💡 Solusi Desain Rekayasa Interaksi
-
-1. **Dedicated Payment Breakdown Screen (Layar 3 - Pusat Transparansi)**:
-   - Memisahkan dan menonjolkan layar rincian pembayaran sebelum konfirmasi akhir.
-   - **Hero Visual Card**: Kartu total pembayaran bergradasi oranye khas Shopee dengan tipografi kontras tinggi yang mempertegas angka total bersih.
-   - **Badge Akumulasi Penghematan**: Menampilkan *"Kamu Hemat RpXX.XXX"* untuk memberikan *positive emotional feedback*.
-   - **Fitur Edukatif "Cara Hitung Transparan"**: Modal interaktif yang membongkar rumus kalkulasi:
-     $$\text{Total Akhir} = \text{Subtotal Produk} + \text{Ongkir Bersih} - \text{Diskon Voucher} - \text{Koin Shopee} + \text{Biaya Layanan} + \text{Biaya Penanganan}$$
-2. **Interaktivitas Real-Time Tanpa Reload**:
-   - Pemilihan voucher (Gratis Ongkir + Diskon/Cashback) langsung memperbarui nominal secara instan.
-   - Sakelar (*toggle switch*) Koin Shopee interaktif dengan batas perhitungan otomatis (hingga 25% subtotal).
-   - Pengubahan jumlah produk (+/-) di keranjang langsung disinkronkan ke seluruh alur checkout berikutnya.
-3. **Penyempurnaan Validasi & Error Prevention**:
-   - Mencegah *empty payment method submission* dengan pesan validasi visual yang jelas.
-   - Dialog konfirmasi akhir sebelum dana dipotong untuk mencegah ketidaksengajaan klik.
-4. **Desain Mobile-First Adaptif**:
-   - Disajikan dalam frame smartphone modern (iPhone 15 bezel, dynamic island, status bar waktu & baterai), lengkap dengan tombol toggle mode full-width responsif untuk kenyamanan evaluasi dan presentasi tugas.
+## 📌 Navigasi Dokumen Wajib Dosen
+Untuk memenuhi seluruh kriteria evaluasi tugas:
+1. **Repository GitHub**: [github.com/alifrahman08/shopee-checkout-ux-redesign](https://github.com/alifrahman08/shopee-checkout-ux-redesign)
+2. **PRD Utama**: *Dokumen ini ([README.md](README.md)) dan arsip di [docs/PRD.md](docs/PRD.md)*
+3. **Changelog**: [CHANGELOG.md](CHANGELOG.md)
+4. **UX Skill Lengkap**: [UX_SKILL.md](UX_SKILL.md) *(Evaluasi 10 Heuristik Nielsen, Hukum UX, & Hierarki Visual)*
+5. **Catatan Kolaborasi Agent AI**: [AGENT.md](AGENT.md) *(Log Prompt, Peran Agent, & Integritas Data)*
+6. **Source Code & Live Deployment**: [Next.js App di Vercel](https://shopee-checkout-ux-redesign.vercel.app)
 
 ---
 
-## 🗺️ Alur Pengguna (User Flow)
+## 1. 🎯 Executive Summary & Latar Belakang Masalah UX
+
+### 1.1 Masalah Pengguna (UX Problem & Pain Points)
+Pada aplikasi e-commerce konvensional seperti Shopee, proses pembayaran (*checkout*) sering kali menjadi sumber kecemasan (*checkout anxiety*) dan beban pikiran berlebih (*cognitive overload*):
+1. **Ketidakpastian Total Akhir**: Pengguna harus berulang kali memeriksa ulang (*double/triple checking*) nominal total sebelum bayar karena komponen harga produk, ongkos kirim, diskon toko, diskon Shopee, dan koin tercampur secara rumit.
+2. **Biaya Siluman (*Hidden / Surprise Fees*)**: Biaya layanan aplikasi dan biaya penanganan metode pembayaran sering kali muncul mendadak tanpa transparansi perhitungan matematika.
+3. **Kebingungan Potongan Voucher**: Pengguna kesulitan membedakan apakah voucher yang digunakan adalah voucher gratis ongkir atau diskon produk, serta berapa riil penghematan bersih yang didapatkan.
+
+### 1.2 Solusi Desain Rekayasa Interaksi
+Menghadirkan alur checkout yang transparan dan terstruktur dengan menonjolkan **Layar 3 (Rincian Pembayaran)** sebagai pusat kejelasan finansial:
+- **Hero Visual Card**: Mempertegas angka total pembayaran akhir menggunakan warna primer Shopee (`#EE4D2D`) dengan kontras tinggi.
+- **Badge Penghematan Positif**: Menampilkan *"Kamu Hemat RpXX.XXX"* sebagai umpan balik positif seketika.
+- **Modal Edukatif Transparansi Rumus**: Membuka formula perhitungan secara gamblang:
+  $$\text{Total Akhir} = \text{Subtotal} + \text{Ongkir Bersih} - \text{Diskon Voucher} - \text{Koin Shopee} + \text{Biaya Layanan} + \text{Biaya Penanganan}$$
+- **Kalkulasi Reaktif Real-Time**: Setiap perubahan jumlah produk, pilihan kurir, voucher, atau koin langsung mengubah total tanpa memuat ulang (*no reload*).
+
+---
+
+## 2. 👤 User Persona & Ruang Lingkup
+
+### Persona Pengguna:
+- **Nama**: Andi Pratama (24 tahun)
+- **Status**: Mahasiswa Tingkat Akhir / Karyawan Pemula
+- **Karakteristik**: Teliti, cermat membandingkan promo gratis ongkir, dan membatasi pengeluaran sesuai saldo rekening/e-wallet.
+- **Kebutuhan**: Membayar pesanan dengan cepat tanpa khawatir ada biaya tak terduga yang lolos dari pantauan.
+
+### Ruang Lingkup (Scope):
+- Prototype mobile-first interaktif dengan frame smartphone iPhone 15 responsif.
+- Mencakup alur 5 layar lengkap dari keranjang belanja hingga konfirmasi dan pembayaran berhasil.
+- Menggunakan data simulasi terpadu (*consistent mock dataset*), tanpa backend database eksternal.
+
+---
+
+## 3. 🗺️ Alur Pengguna (User Flow)
 
 ```
 [ Layar 1: Keranjang Belanja ]
-              │ (Pilih item, atur kuantitas, subtotal terhitung)
+              │ (Pilih item, ubah qty, hitung subtotal)
               ▼
 [ Layar 2: Informasi Checkout ]
               │ (Pilih alamat rumah/kantor, pilih kurir & estimasi)
               ▼
-[ Layar 3: Rincian Pembayaran ]  ⭐⭐⭐ (FOKUS UTAMA REDESIGN)
-              │ (Pilih voucher gratis ongkir/diskon, switch koin, cek rumus transparansi)
+[ Layar 3: Rincian Pembayaran ]  ⭐⭐⭐ (PUSAT FOKUS REDESIGN UX)
+              │ (Pilih voucher toko/ongkir, toggle koin, cek transparansi rumus)
               ▼
 [ Layar 4: Konfirmasi Pembayaran ]
-              │ (Pilih metode Transfer Bank VA / ShopeePay / E-Wallet / COD, dialog konfirmasi)
+              │ (Pilih metode Transfer VA / ShopeePay / E-Wallet / COD, validasi submit)
               ▼
 [ Layar 5: Pembayaran Berhasil ]
-                (Animasi konfeti, salin No. Pesanan SPX, nota digital, tracking status kurir)
+                (Efek konfeti, salin no. pesanan SPX, nota digital, pelacak kurir)
 ```
 
 ---
 
-## 📱 Penjelasan 5 Layar Utama
+## 4. ⚙️ Spesifikasi Fungsional (Functional Requirements)
 
-### 🛒 Layar 1: Keranjang Belanja (`CartScreen`)
-- **Fitur**:
-  - Daftar produk dengan foto berkualitas tinggi, nama produk lengkap, variasi warna/ukuran, dan badge Official Store Mall.
-  - Kontrol jumlah item (*quantity stepper* `[-] qty [+]`) dengan validasi stok maksimal.
-  - Checkbox per-produk serta checkbox *"Pilih Semua"*.
-  - Tombol hapus produk per-item.
-  - Ringkasan subtotal harga dan nominal penghematan di floating bottom bar.
-  - Tombol **"Checkout (X)"** aktif hanya jika minimal 1 produk terpilih.
-
-### 🚚 Layar 2: Checkout (`CheckoutScreen`)
-- **Fitur**:
-  - Kartu **Alamat Pengiriman** dengan label (Rumah/Kantor/Kost) dan tombol *"Ubah"* yang membuka modal pemilihan alamat alternatif.
-  - Ringkasan produk yang sedang dicheckout beserta kolom catatan untuk penjual (*seller note*).
-  - Pilihan **Jasa Pengiriman** (Reguler, Hemat, Instant 2 Jam, Kargo) dengan estimasi waktu tiba (ETA) dan biaya dasar pengiriman.
-  - Tombol **"Lanjutkan ke Rincian"** menuju Layar 3.
-
-### 💳 Layar 3: Rincian Pembayaran (`PaymentBreakdownScreen`) — *Fokus Utama*
-- **Fitur**:
-  - **Hero Total Pembayaran**: Kartu oranye besar dengan nominal total pembayaran akhir yang sangat jelas dan tebal.
-  - **Banner Penghematan Total**: Rekapitulasi total rupiah yang dihemat pengguna.
-  - **Tombol Transparansi Rincian**: Membuka modal kalkulasi edukatif dengan penjelasan rumus matematis dan alasan setiap komponen biaya.
-  - **Pengaturan Voucher Interaktif**: Modal pemilihan 1 Voucher Gratis Ongkir dan 1 Voucher Diskon/Cashback dengan validasi minimal belanja.
-  - **Sakelar Koin Shopee**: Switch interaktif untuk memanfaatkan saldo koin pengguna.
-  - **Tabel Rincian Terstruktur**: Memisahkan Subtotal Produk, Ongkir, Potongan Voucher, Koin, Biaya Layanan Shopee (Rp1.000), dan Biaya Penanganan Metode Pembayaran.
-  - Tombol **"Lanjut Pembayaran"** menuju Layar 4.
-
-### 🔐 Layar 4: Konfirmasi Pembayaran (`ConfirmationScreen`)
-- **Fitur**:
-  - Ringkasan ringkas produk, kuantitas, alamat penerima, dan nominal tagihan akhir.
-  - Pilihan **Metode Pembayaran** yang dikelompokkan:
-    - *E-Wallet*: ShopeePay (Bebas Biaya Admin), SPayLater, GoPay, DANA.
-    - *Transfer Bank (Virtual Account)*: BCA VA, Mandiri VA, BRI BRIVA.
-    - *COD*: Bayar di Tempat saat kurir tiba.
-  - Indikator biaya penanganan per metode (misal Rp0 untuk ShopeePay, Rp1.000 untuk Bank VA).
-  - **Validasi Input**: Peringatan visual jika pengguna belum memilih metode pembayaran.
-  - **Modal Konfirmasi Akhir**: Dialog dialog persetujuan sebelum pembayaran diselesaikan.
-  - Tombol **"Bayar Sekarang"**.
-
-### 🎉 Layar 5: Pembayaran Berhasil (`SuccessScreen`)
-- **Fitur**:
-  - Animasi perayaan *confetti* warna-warni saat layar dimuat.
-  - Ikon centang hijau dengan efek pulsasi dan status *"Pembayaran Berhasil! Pesanan Sedang Diproses"*.
-  - **Nomor Pesanan Simulasi** (contoh: `SPX-ID-20261122-8947`) lengkap dengan tombol interaktif *"Salin No."* dan indikator tooltip tersalin.
-  - Waktu transaksi dan metode pembayaran yang dipakai.
-  - **Nota Digital Terbuka/Tutup (*Expandable Digital Receipt*)**: Menampilkan seluruh rincian komponen biaya yang telah lunas.
-  - **Status Pelacakan Pengiriman (Timeline)**: Indikator visual progres dari *Pembayaran Terverifikasi* $\rightarrow$ *Penjual Menyiapkan Pesanan* $\rightarrow$ *Kurir Menjemput Paket*.
-  - Tombol **"Kembali ke Beranda (Ulangi Demo)"** untuk mereset seluruh simulasi state ke awal.
+- **FR-01 (Keranjang Belanja)**:
+  - Menampilkan daftar produk lengkap dengan thumbnail foto, varian, dan harga normal/diskon.
+  - Checkbox pemilihan produk per-item dan tombol *"Pilih Semua"*.
+  - Pengatur kuantitas (*quantity counter stepper*) `[-]` dan `[+]` dengan pembatasan stok.
+  - Tombol hapus item dari keranjang.
+  - Tombol Checkout dinonaktifkan jika 0 produk terpilih.
+- **FR-02 (Informasi Checkout & Pengiriman)**:
+  - Kartu alamat pengiriman dengan opsi ganti alamat via modal dialog (Rumah, Kantor, Kost).
+  - Pilihan jasa pengiriman kurir (Reguler, Hemat, Instant, Kargo) beserta estimasi waktu tiba.
+  - Field catatan pesan untuk penjual.
+- **FR-03 (Rincian Pembayaran — Core UX)**:
+  - Kartu visual utama penegasan Total Akhir Pembayaran.
+  - Modal pemilihan voucher (Voucher Gratis Ongkir dan Diskon Belanja).
+  - Sakelar (*switch toggle*) penukaran Koin Shopee (hingga 25% dari subtotal).
+  - Tombol info transparansi perhitungan biaya.
+  - Tabel rincian pembiayaan tanpa biaya siluman.
+- **FR-04 (Konfirmasi & Metode Pembayaran)**:
+  - Filter tab metode pembayaran (Semua, E-Wallet, Transfer Bank Virtual Account, COD).
+  - Validasi error jika pengguna menekan bayar tanpa memilih metode pembayaran.
+  - Pop-up konfirmasi ganda sebelum transaksi diproses.
+- **FR-05 (Status Pembayaran Berhasil)**:
+  - Ikon status sukses dengan semburan efek animasi konfeti.
+  - Nomor pesanan simulasi unik SPX Express dengan tombol salin clipboard.
+  - Nota digital (*digital receipt*) yang dapat dibuka/tutup.
+  - Komponen pelacak tahapan kurir pengiriman.
+  - Tombol kembali ke beranda untuk mereset seluruh simulasi data.
 
 ---
 
-## ⚡ Fitur Interaktif & Logika Perhitungan
+## 5. 📱 Tampilan 5 Layar Prototipe & Screenshots
 
-Seluruh kalkulasi dilakukan secara reaktif via React Context (`CheckoutContext`):
+| No | Layar Prototipe | Deskripsi Interaksi | Screenshot File |
+|---|---|---|---|
+| **1** | **Keranjang Belanja** | Pemilihan produk, perubahan kuantitas real-time, subtotal dinamis, dan validasi checkout. | `screenshots/01_keranjang_belanja.png` |
+| **2** | **Informasi Checkout** | Pengaturan alamat pengiriman, pemilihan kurir (Reguler/Hemat/Instant), dan estimasi waktu sampai. | `screenshots/02_checkout_pengiriman.png` |
+| **3** | **Rincian Pembayaran** | **Fokus Utama UX**: Hero card total pembayaran akhir, diskon voucher, koin Shopee, dan rumus kalkulasi transparan. | `screenshots/03_rincian_pembayaran_utama.png` |
+| **4** | **Konfirmasi Pembayaran** | Pemilihan metode bayar (ShopeePay, BCA VA, Mandiri, BRI, GoPay, COD), pesan validasi, dan dialog konfirmasi. | `screenshots/04_konfirmasi_pembayaran.png` |
+| **5** | **Pembayaran Berhasil** | Konfirmasi transaksi lunas, animasi konfeti perayaan, salin kode resi SPX, dan pelacak kurir. | `screenshots/05_pembayaran_berhasil.png` |
 
-| Komponen Biaya | Logika & Nilai Default |
-|---|---|
-| **Subtotal Produk** | $\sum (\text{Harga Produk} \times \text{Kuantitas})$ untuk semua item yang dicentang |
-| **Ongkos Kirim Dasar** | Rp18.000 (Reguler), Rp12.000 (Hemat), Rp35.000 (Instant), Rp25.000 (Kargo) |
-| **Diskon Ongkir** | $\min(\text{Biaya Ongkir}, \text{Voucher Ongkir})$ jika total belanja $\ge$ min. spend voucher |
-| **Diskon Produk** | Persentase (misal 15% capped Rp35.000) atau nominal tetap (Rp20.000) |
-| **Koin Shopee** | $\min(\text{Saldo Koin}, 25\% \times \text{Subtotal Produk})$ saat switch diaktifkan |
-| **Biaya Layanan** | Rp1.000 (biaya pemeliharaan sistem & proteksi transaksi Shopee) |
-| **Biaya Penanganan** | Rp0 (ShopeePay), Rp1.000 (Bank VA / GoPay), Rp2.500 (COD) |
-| **Total Akhir** | **Dihitung otomatis dan konsisten di seluruh layar** |
+*(Tersedia pula tangkapan layar modal di folder `screenshots/` untuk `06_modal_transparansi_rumus.png` dan `07_modal_pilihan_voucher.png`)*.
 
 ---
 
-## 🛠️ Teknologi yang Digunakan
+## 6. 🎨 Penerapan UX Skill & Evaluasi Usabilitas (Ringkasan)
+
+Seluruh prinsip Rekayasa Interaksi telah diterapkan secara mendalam. Rincian lengkap tersedia di dokumen **[UX_SKILL.md](UX_SKILL.md)**:
+1. **10 Heuristik Usabilitas Nielsen**:
+   - *Visibility of System Status*: Step progress bar 5 langkah & kalkulasi reaktif instan.
+   - *User Control & Freedom*: Navigasi kembali tanpa kehilangan data, tombol Reset Demo.
+   - *Error Prevention*: Tombol checkout disable saat 0 item, validasi metode bayar, dialog konfirmasi.
+   - *Aesthetic & Minimalist Design*: Bebas dari iklan banner pengganggu, layout bersih dengan kontras tinggi.
+2. **Hukum-Hukum UX (UX Laws)**:
+   - *Fitts's Law*: Action bar sticky di bagian bawah layar (*Thumb Zone*), tombol besar mudah ditekan.
+   - *Hick's Law*: Kategorisasi metode bayar via tab filter mempersingkat waktu keputusan.
+   - *Miller's Law*: Pemecahan rincian biaya ke dalam 5 kategori yang mudah dicerna.
+3. **Pola Desain Interaksi**: *Progressive Disclosure* melalui modal dialog, *instant feedback*, dan *emotional delight micro-interactions*.
+
+---
+
+## 7. 🤖 Catatan Kolaborasi AI Agent (Ringkasan)
+
+Proyek ini dikembangkan melalui kemitraan antara mahasiswa dan **Antigravity AI Assistant (Google DeepMind)**. Rincian lengkap tersedia di dokumen **[AGENT.md](AGENT.md)**:
+- **Peran**: UX Architect, Frontend Engineer Next.js/Tailwind, State Management, dan QA Tester.
+- **Integritas Data**: Menggunakan simulasi mock data yang konsisten, tanpa deceptive patterns, dan transparansi rumus 100%.
+- **Self-Correction**: Penyesuaian layout bottom-bar ke dalam mobile chassis serta otomatisasi testing build.
+
+---
+
+## 8. 💻 Teknologi yang Digunakan
 
 - **Framework**: Next.js 14 (App Router)
-- **Library UI**: React 18, TypeScript
-- **Styling**: Tailwind CSS
-- **Icon Pack**: Lucide React
-- **Celebration Effects**: Canvas Confetti
-- **State Management**: React Context API (`CheckoutContext`)
-- **Layout Chassis**: Smartphone Bezel Frame Mockup dengan Dynamic Island & Quick Screen Switcher Toolbar
+- **Library Antarmuka**: React 18, TypeScript
+- **Styling**: Tailwind CSS (Mobile-First, Custom Shopee Color Tokens)
+- **Iconography**: Lucide React
+- **Hosting & CI/CD**: Vercel Edge Network
+- **Testing & Verification**: Puppeteer, Next.js Build Verifier
 
 ---
 
-## 🚀 Panduan Menjalankan Proyek
+## 9. 🚀 Panduan Menjalankan Proyek Secara Lokal
 
 ### Prasyarat:
-- Node.js (versi 18.x atau lebih baru, direkomendasikan Node 20 / 24)
-- npm atau pnpm
+- Node.js versi 18.17.0 atau lebih baru
+- npm versi 9 atau lebih baru
 
 ### Langkah Instalasi:
-
-1. **Buka Terminal di Direktori Proyek**:
+1. **Clone repository ini**:
    ```bash
-   cd c:\shoope
+   git clone https://github.com/alifrahman08/shopee-checkout-ux-redesign.git
+   cd shopee-checkout-ux-redesign
    ```
-
-2. **Jalankan Aplikasi dalam Mode Development**:
+2. **Instal seluruh dependensi**:
+   ```bash
+   npm install
+   ```
+3. **Jalankan server pengembangan (development server)**:
    ```bash
    npm run dev
    ```
-
-3. **Buka di Peramban Web (Browser)**:
-   Buka URL: [http://localhost:3000](http://localhost:3000)
-
-4. **Mode Build & Produksi (Opsional)**:
+4. **Buka di peramban (browser)**:
+   Buka `http://localhost:3000` pada browser Anda.
+5. **Menjalankan pengujian build produksi**:
    ```bash
    npm run build
-   npm run start
    ```
 
 ---
-
-## 📂 Struktur Direktori Proyek
-
-```
-c:\shoope\
-├── docs/
-│   ├── PRD.md                 # Product Requirements Document lengkap
-│   └── CHANGELOG.md           # Catatan rilis dan evolusi prototype
-├── src/
-│   ├── app/
-│   │   ├── globals.css        # Konfigurasi Tailwind & scrollbar kustom
-│   │   ├── layout.tsx         # Root HTML layout & Metadata
-│   │   └── page.tsx           # Entry point aplikasi & Screen Switcher
-│   ├── components/
-│   │   ├── layout/
-│   │   │   ├── MobileFrame.tsx     # Frame smartphone, Dynamic Island & Presentation Bar
-│   │   │   ├── HeaderNav.tsx       # Shopee App Header & Back navigation
-│   │   │   └── StepProgressBar.tsx # Indikator 5 langkah visual
-│   │   ├── modals/
-│   │   │   ├── AddressModal.tsx             # Modal ganti alamat pengiriman
-│   │   │   ├── ShippingModal.tsx            # Modal ganti jasa kirim
-│   │   │   ├── VoucherModal.tsx             # Modal pilih voucher ongkir & diskon
-│   │   │   └── CalculationExplainerModal.tsx# Modal transparansi rumus biaya
-│   │   └── screens/
-│   │       ├── CartScreen.tsx               # Layar 1: Keranjang Belanja
-│   │       ├── CheckoutScreen.tsx           # Layar 2: Checkout Info
-│   │       ├── PaymentBreakdownScreen.tsx   # Layar 3: Rincian Pembayaran (Core UX)
-│   │       ├── ConfirmationScreen.tsx       # Layar 4: Konfirmasi & Pilih Metode
-│   │       └── SuccessScreen.tsx            # Layar 5: Pembayaran Berhasil
-│   ├── context/
-│   │   └── CheckoutContext.tsx   # State global & mesin kalkulasi harga
-│   ├── data/
-│   │   └── mockData.ts          # Dataset simulasi produk, alamat, voucher, kurir, bank
-│   ├── types/
-│   │   └── index.ts             # Definisi TypeScript interfaces
-│   └── utils/
-│       └── format.ts            # Formatter mata uang Rupiah & generator No. Order
-├── package.json
-├── tailwind.config.js
-├── tsconfig.json
-└── README.md
-```
-
----
-
-## 🎓 Informasi Tugas Kuliah
-- **Mata Kuliah**: Rekayasa Interaksi (Human-Computer Interaction)
-- **Tugas**: Worksheet 12 - Wireframe dan Prototype
-- **Topik**: Redesain Alur Checkout & Transparansi Rincian Pembayaran Shopee
-- **Tipe Proyek**: High-Fidelity Interactive Web Prototype
+*Dibuat untuk memenuhi Tugas Rekayasa Interaksi (Worksheet 12 — Wireframe dan Prototype).*
