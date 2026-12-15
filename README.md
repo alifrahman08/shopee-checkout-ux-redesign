@@ -15,7 +15,7 @@
 5. **Design System**: [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md)
 6. **Interaction Specification**: [INTERACTION-SPEC.md](INTERACTION-SPEC.md)
 7. **UX Specification**: [UX-SPEC.md](UX-SPEC.md) *(serta [UX_SKILL.md](UX_SKILL.md))*
-8. **Pengujian UX & Analisa SUS (`n = 4`)**: [Folder `pengujian-ux/`](pengujian-ux/README.md)
+8. **Pengujian UX & Analisa SUS (`n = 4`)**: [Folder Google Drive Pengujian UX](https://drive.google.com/drive/folders/1lufryK3J8b4RxnQXlpyEbuzNxGfU1P0-?usp=sharing) | [Link Google Form](https://docs.google.com/forms/d/e/1FAIpQLSdGWSnWHe8JX6zdg9BL0Na8ahQXVo9CIkY8a_of3tkjm3xzRg/viewform)
 9. **Live Web Prototype**: [https://shopee-checkout-ux-redesign.vercel.app/](https://shopee-checkout-ux-redesign.vercel.app/)
 
 ---
@@ -147,13 +147,13 @@ Berikut perbedaan nyata antara pengerjaan berbasis **PRD Only** dengan pendekata
 | **Transparansi Perhitungan** | Hanya menampilkan angka subtotal, ongkir, diskon, dan total secara statis. | Ditambah modal edukatif **Cara Hitung / Transparansi Rincian Harga** yang membongkar rumus kalkulasi dan memisahkan diskon ongkir vs diskon produk. |
 | **Ergonomi & Layout Mobile** | Tombol aksi mengikuti alur scroll biasa atau mengambang di luar area fokus. | Action bar dikunci (`sticky bottom-0`) di dalam chassis ponsel (*Thumb Zone* — Fitts's Law) dengan tinggi sentuh memadai. |
 | **Error Prevention** | Validasi dasar agar form tidak kosong saat dikirim. | Pencegahan checkout kosong (disabled button), validasi kategori/metode bayar dengan alert kontras, plus dialog konfirmasi akhir sebelum bayar. |
-| **Evaluasi & Iterasi** | Sebatas checklist fitur berjalan (*functional verification*). | Diukur langsung melalui Google Form (`SUS` & evaluasi fitur di `pengujian-ux/`), menghasilkan temuan empiris (*average SUS 61.25*) untuk perbaikan berikutnya. |
+| **Evaluasi & Iterasi** | Sebatas checklist fitur berjalan (*functional verification*). | Diukur langsung melalui Google Form (`SUS` & evaluasi fitur — laporan di [Google Drive Pengujian UX](https://drive.google.com/drive/folders/1lufryK3J8b4RxnQXlpyEbuzNxGfU1P0-?usp=sharing)), menghasilkan temuan empiris (*average SUS 61.25*) untuk perbaikan berikutnya. |
 
 ---
 
-## 8. 📊 Pengujian UX & Analisa Hasil (`pengujian-ux/`)
+## 8. 📊 Pengujian UX & Analisa Hasil (Google Drive)
 
-Seluruh dokumentasi pengujian pengguna (*Google Form kuesioner, bukti penyebaran/timestamp, analisa skor SUS dari 4 responden riil, dan analisa UX*) tersedia di folder **[pengujian-ux/](pengujian-ux/README.md)**:
+Seluruh berkas pengujian pengguna (**Kuesioner, Bukti Penyebaran, Analisa Hasil Kuesioner, dan Analisa UX**) disimpan pada **[Folder Google Drive Pengujian UX](https://drive.google.com/drive/folders/1lufryK3J8b4RxnQXlpyEbuzNxGfU1P0-?usp=sharing)** dengan instrumen kuesioner di **[Google Form](https://docs.google.com/forms/d/e/1FAIpQLSdGWSnWHe8JX6zdg9BL0Na8ahQXVo9CIkY8a_of3tkjm3xzRg/viewform)**:
 - **Completion Rate Tugas Checkout**: `100%` (`4/4` responden berhasil menyelesaikan alur; 75% tanpa kesulitan, 25% sempat bingung).
 - **Rata-rata Skor SUS**: **`61.25`** (`R1: 47.5`, `R2: 60.0`, `R3: 50.0`, `R4: 87.5`).
 - **Rata-rata Skor 8 Aspek Fitur Layar 3**: **`3.88 / 5.00`** (tertinggi pada kerapian komponen biaya `4.25` dan alur antar halaman `4.25`; terendah pada pengurangan rasa ragu biaya tersembunyi `3.50` dan kejelasan awal tombol *Cara Hitung*).

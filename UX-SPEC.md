@@ -32,4 +32,4 @@
 - **Miller's Law (Task Chunking)**: Alur transaksi yang panjang dipecah menjadi 5 layar dengan 1 fokus tugas per layar agar kapasitas memori kerja pengguna tidak terbebani.
 - **Progressive Disclosure**: Detail sekunder (daftar alamat lengkap, opsi kurir, daftar voucher, dan rumus perhitungan) ditempatkan dalam modal agar layar utama tetap bersih.
 
-*(Referensi lanjutan: [UX_SKILL.md](UX_SKILL.md) dan hasil uji lapangan pada [pengujian-ux/](pengujian-ux/)).*
+*(Referensi lanjutan: [UX_SKILL.md](UX_SKILL.md) dan berkas pengujian UX pada [Folder Google Drive Pengujian UX](https://drive.google.com/drive/folders/1lufryK3J8b4RxnQXlpyEbuzNxGfU1P0-?usp=sharing)).*
