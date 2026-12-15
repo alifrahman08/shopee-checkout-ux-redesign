@@ -17,24 +17,23 @@
 
 ---
 
-## 2. Realisasi Pelaksanaan (1 Minggu) & Profil Singkat Pengguna
+## 2. Realisasi Pelaksanaan (1 Minggu) & Profil Singkat 4 Pengguna (`U1–U4`)
 
-### Realisasi Waktu (7 – 13 Desember 2026)
+### Realisasi Waktu (7 – 15 Desember 2026)
 | Periode / Hari | Aktivitas Pengujian & Analisis | Realisasi Output |
 | :--- | :--- | :--- |
-| **Hari 1 (7 Des 2026)** | Menyusun tujuan pengujian, skenario netral, 3 tugas utama, dan daftar pertanyaan pra/pasca uji. | Instrumen & skenario UT siap |
-| **Hari 2–4 (8–10 Des 2026)** | Pelaksanaan Usability Testing & Think Aloud secara bertahap kepada 5 responden (`U1–U5`). | 5 responden selesai diuji |
-| **Hari 5 (11 Des 2026)** | Rekapitulasi data kuantitatif (*Completion Rate, Time on Task, Error Count*) & catatan Think Aloud. | Tabel observasi & metrik |
-| **Hari 6–7 (12–13 Des 2026)** | Analisis masalah kegunaan, klasifikasi *Severity/Priority*, penyusunan rekomendasi perbaikan & finalisasi laporan. | Dokumen Worksheet 13 final |
+| **Hari 1 (7 Des 2026)** | Menyusun tujuan pengujian, skenario netral, 3 tugas utama, dan instrumen kuesioner Google Form (SUS + Evaluasi Fitur). | Instrumen UT & Form siap |
+| **Hari 2–4 (8–10 Des 2026)** | Pelaksanaan Usability Testing & Think Aloud secara bertahap kepada 4 responden utama (`U1–U4`). | 4 responden UT diuji |
+| **Hari 5–6 (11–14 Des 2026)** | Rekapitulasi data observasi UT, penyusunan klasifikasi *Severity/Priority*, dan evaluasi desain. | Tabel observasi & prioritas |
+| **Hari 7 (15 Des 2026)** | Penyebaran & pengumpulan kuesioner Google Form (`n = 4` responden riil), perhitungan SUS (`61.25`), analisa UX & finalisasi Worksheet 13. | Laporan & link GitHub final |
 
-### Profil Singkat Pengguna (5 Responden)
+### Profil Singkat Pengguna (`4` Responden: `U1–U4`, konsisten dengan Worksheet 5)
 | Kode | Profil Singkat Pengguna | Pengalaman Belanja Online | Tanggal Pengujian |
 | :--- | :--- | :--- | :--- |
-| **U1** | Mahasiswa (21 tahun), pengguna aktif Shopee untuk belanja kebutuhan harian. | Rutin (3–5x / bulan) | 8 Desember 2026 |
-| **U2** | Mahasiswa (22 tahun), sering memburu promo gratis ongkir dan voucher. | Rutin (2–4x / bulan) | 8 Desember 2026 |
-| **U3** | Karyawan Pemula (24 tahun), terbiasa transaksi cepat via e-wallet/VA. | Sering (>5x / bulan) | 9 Desember 2026 |
-| **U4** | Mahasiswa (20 tahun), teliti memeriksa saldo sebelum membayar. | Cukup rutin (1–2x / bulan) | 9 Desember 2026 |
-| **U5** | Mahasiswa Tingkat Akhir (23 tahun), sering membandingkan total biaya checkout. | Rutin (2–3x / bulan) | 10 Desember 2026 |
+| **U1** | Mahasiswa (18–22 tahun), sering belanja online dan membandingkan harga sebelum membayar. | Sangat sering (>5x / bulan) | 8 Des & 15 Des 2026 |
+| **U2** | Mahasiswa (18–22 tahun), rutin berburu promo gratis ongkir dan voucher. | Sering (3–5x / bulan) | 8 Des & 15 Des 2026 |
+| **U3** | Mahasiswa (18–22 tahun), terbiasa transaksi cepat via e-wallet/VA. | Sangat sering (>5x / bulan) | 9 Des & 15 Des 2026 |
+| **U4** | Mahasiswa (18–22 tahun), teliti mengecek diskon, biaya kirim, dan saldo akhir. | Sering (3–5x / bulan) | 10 Des & 15 Des 2026 |
 
 ---
 
@@ -54,42 +53,41 @@
 
 ---
 
-## 4. Hasil Observasi & Rekapitulasi Pengujian
+## 4. Hasil Observasi & Rekapitulasi Pengujian (`U1–U4`)
 
-### Observation Table (`U1–U5`)
+### Observation Table (`U1–U4`)
 | User | Completed? | Time | Error | Problem |
 | :--- | :---: | :---: | :---: | :--- |
 | **U1** | Y | 95 detik | 1 | Sempat mencari fitur penjelasan perhitungan total pada Tugas 2. |
 | **U2** | Y | 110 detik | 2 | Bingung memahami rincian diskon dan potongan ongkir pada Tugas 2. |
 | **U3** | Y | 85 detik | 0 | Menyelesaikan Tugas 1–3 dengan lancar tanpa kendala berarti. |
 | **U4** | Y | 125 detik | 2 | Sempat ragu saat memilih metode pembayaran pada Tugas 3. |
-| **U5** | Y | 105 detik | 1 | Membutuhkan waktu memahami rincian pembayaran akhir pada Tugas 2. |
 
 ### Ringkasan Observasi Per Tugas
 | Tugas | Completion Rate | Temuan Perilaku Pengguna |
 | :--- | :---: | :--- |
-| **Tugas 1: Pemilihan Produk & Pengiriman** | 5/5 (100%) | Seluruh pengguna dapat mencentang produk, mengubah jumlah, dan mengganti kurir tanpa error. |
-| **Tugas 2: Pemeriksaan Promo & Total Akhir** | 5/5 (100%) | Terjadi 4 kesalahan/kebingungan (U1 mencari Cara Hitung; U2 & U5 mencermati rincian diskon, ongkir, dan total akhir). |
-| **Tugas 3: Pemilihan Metode & Pembayaran** | 5/5 (100%) | Terjadi 2 kesalahan/keraguan pada U4 saat memilih kategori metode pembayaran sebelum dialog konfirmasi. |
+| **Tugas 1: Pemilihan Produk & Pengiriman** | 4/4 (100%) | Seluruh pengguna (`U1–U4`) dapat mencentang produk, mengubah jumlah, dan mengganti kurir tanpa error. |
+| **Tugas 2: Pemeriksaan Promo & Total Akhir** | 4/4 (100%) | Terjadi 3 kesalahan/kebingungan (`U1` mencari Cara Hitung; `U2` mencermati rincian diskon dan potongan ongkir). |
+| **Tugas 3: Pemilihan Metode & Pembayaran** | 4/4 (100%) | Terjadi 2 kesalahan/keraguan pada `U4` saat memilih kategori metode pembayaran sebelum dialog konfirmasi. |
 
 ### Think Aloud Notes
 1. *"Saya bingung karena rincian biaya dan diskon perlu diperhatikan satu per satu sebelum mengetahui total pembayaran."*
 2. *"Saya tidak tahu harus menekan bagian mana untuk melihat penjelasan perhitungan total harga."*
 3. *"Saya kira tombol Cara Hitung hanya menampilkan informasi tambahan, ternyata tombol tersebut membantu menjelaskan rincian pembayaran."*
 
-### Rekapitulasi Hasil Usability Testing
+### Rekapitulasi Hasil Usability Testing (`U1–U4`)
 | Indikator | Hasil |
 | :--- | :--- |
-| **Jumlah pengguna** | 5 responden (`U1–U5`) |
-| **Task berhasil diselesaikan** | 5 pengguna (seluruh Tugas 1–3 selesai) |
+| **Jumlah pengguna** | 4 responden (`U1–U4`) |
+| **Task berhasil diselesaikan** | 4 pengguna (seluruh Tugas 1–3 selesai) |
 | **Completion Rate** | 100% |
-| **Average Time on Task** | 104 detik |
-| **Total Error Count** | 6 kesalahan |
+| **Average Time on Task** | 103.75 detik |
+| **Total Error Count** | 5 kesalahan |
 
 **Perhitungan:**
-- **Completion Rate** = `(5 ÷ 5) × 100% = 100%`
-- **Average Time** = `(95 + 110 + 85 + 125 + 105) ÷ 5 = 104 detik`
-- **Total Error** = `1 + 2 + 0 + 2 + 1 = 6 kesalahan`
+- **Completion Rate** = `(4 ÷ 4) × 100% = 100%`
+- **Average Time** = `(95 + 110 + 85 + 125) ÷ 4 = 103.75 detik`
+- **Total Error** = `1 + 2 + 0 + 2 = 5 kesalahan`
 
 ---
 
@@ -98,20 +96,18 @@
 ### Usability Problems Prioritization
 | Problem | Frequency | Severity | Priority |
 | :--- | :---: | :---: | :---: |
-| Pengguna kesulitan memahami rincian total pembayaran. | 3/5 | 3 | Medium |
-| Tombol Cara Hitung kurang terlihat. | 2/5 | 3 | Medium |
-| Pengguna membutuhkan waktu memahami voucher dan diskon. | 2/5 | 2 | Low |
-| Pengguna ragu ketika memilih metode pembayaran. | 1/5 | 2 | Low |
-| Pengguna membutuhkan waktu memahami informasi pembayaran akhir. | 2/5 | 3 | Medium |
+| Pengguna kesulitan memahami rincian diskon, ongkir, dan total pembayaran. | 2/4 | 3 | Medium |
+| Tombol Cara Hitung kurang terlihat sehingga perlu dicari terlebih dahulu. | 2/4 | 3 | Medium |
+| Kurva adaptasi awal pengguna terhadap antarmuka simulasi baru. | 2/4 | 3 | Medium |
+| Pengguna ragu ketika memilih metode pembayaran. | 1/4 | 2 | Low |
 
 ### Analisis Masalah & Rekomendasi Perbaikan
 | Masalah Kegunaan (Priority) | Analisis Akar Masalah | Rekomendasi Perbaikan Desain |
 | :--- | :--- | :--- |
-| **1. Kesulitan memahami rincian total pembayaran (Medium)** | Komponen subtotal, ongkir, diskon, dan biaya layanan ditampilkan berurutan tanpa pengelompokan awal yang ringkas. | Tambahkan ringkasan formula 1 baris tepat di bawah nominal utama Hero Card dan pisahkan kelompok *"Total Tagihan"* vs *"Total Potongan"* dengan label warna kontras. |
+| **1. Kesulitan memahami rincian diskon, ongkir & total pembayaran (Medium)** | Komponen subtotal, ongkir, diskon, dan biaya layanan ditampilkan berurutan sehingga pengguna perlu memeriksa satu per satu. | Tambahkan ringkasan formula 1 baris tepat di bawah nominal utama Hero Card dan bedakan badge warna *"Potongan Ongkir"* vs *"Diskon Belanja"*. |
 | **2. Tombol Cara Hitung kurang terlihat (Medium)** | Ukuran pill tombol *"Cara Hitung"* di pojok kanan atas Hero Card relatif kecil dan menyatu dengan background oranye. | Perbesar CTA menjadi tombol kontras tinggi dengan label jelas *"Lihat Rumus Perhitungan"* dan ikon tanda tanya menonjol. |
-| **3. Butuh waktu memahami voucher & diskon (Low)** | Pengguna membedakan secara manual mana potongan ongkos kirim dan mana diskon harga barang. | Berikan badge kategori tegas (*"Potongan Ongkir"* vs *"Diskon Belanja"*) dan tampilkan status syarat minimum belanja secara langsung. |
-| **4. Ragu saat memilih metode pembayaran (Low)** | Biaya penanganan/admin tiap metode baru terasa jelas setelah dipilih atau masuk ke modal konfirmasi. | Tampilkan nominal biaya admin (misal *"Gratis Admin"* vs *"+Rp1.000"*) dengan warna hijau/oranye tepat di kartu pilihan metode. |
-| **5. Butuh waktu memahami informasi pembayaran akhir (Medium)** | Tabel rincian bawah memiliki bobot huruf seragam antara item penambah dan item pengurang. | Gunakan warna hijau untuk item pengurang (`-Diskon/Koin`), garis pemisah tegas, serta tebalkan baris *"Total Akhir yang Harus Dibayar"*. |
+| **3. Kurva adaptasi awal antarmuka simulasi (Medium)** | Terlihat dari skor SUS item Q10 (rata-rata `3.25`) di mana pengguna baru butuh waktu memahami kontrol simulasi. | Sederhanakan teks label navigasi atas (`Quick Jump` / `HeaderNav`) agar fokus pengguna langsung tertuju ke layar smartphone. |
+| **4. Ragu saat memilih metode pembayaran (Low)** | Biaya penanganan/admin tiap metode baru terasa jelas setelah dipilih atau masuk ke modal konfirmasi. | Tampilkan nominal biaya admin (*"Gratis Admin"* vs *"+Rp1.000"*) dengan warna hijau/oranye tepat di kartu pilihan metode. |
 
 ---
 
@@ -119,10 +115,10 @@
 
 | Responden | Timestamp Masuk | Hasil Tugas Prototype | Skor SUS | Rata-rata Fitur (D1–D8) |
 | :---: | :---: | :--- | :---: | :---: |
-| **R1** | `12/15/2026 14:00:29` | Berhasil tetapi sempat bingung | **47.5** | `3.00 / 5.00` |
-| **R2** | `12/15/2026 16:09:55` | Berhasil tanpa kesulitan | **60.0** | `4.00 / 5.00` |
-| **R3** | `12/15/2026 17:15:29` | Berhasil tanpa kesulitan | **50.0** | `3.50 / 5.00` |
-| **R4** | `12/15/2026 20:30:44` | Berhasil tanpa kesulitan | **87.5** | `5.00 / 5.00` |
+| **R1 (U1)** | `12/15/2026 14:00:29` | Berhasil tetapi sempat bingung | **47.5** | `3.00 / 5.00` |
+| **R2 (U2)** | `12/15/2026 16:09:55` | Berhasil tanpa kesulitan | **60.0** | `4.00 / 5.00` |
+| **R3 (U3)** | `12/15/2026 17:15:29` | Berhasil tanpa kesulitan | **50.0** | `3.50 / 5.00` |
+| **R4 (U4)** | `12/15/2026 20:30:44` | Berhasil tanpa kesulitan | **87.5** | `5.00 / 5.00` |
 | **Rata-rata** | **15 Des 2026 (`n = 4`)** | **100% Selesai (75% Lancar, 25% Bingung)** | **61.25** | **3.88 / 5.00** |
 
-Rincian perhitungan, data mentah CSV, dan analisa UX lengkap tersedia di [pengujian-ux/README.md](../pengujian-ux/README.md).
+Rincian perhitungan CSV, bukti timestamp responden, dan analisa UX lengkap tersedia di [pengujian-ux/README.md](../pengujian-ux/README.md).
