@@ -7,14 +7,16 @@
 
 ---
 
-## 📌 Navigasi Dokumen Wajib Dosen
-Untuk memenuhi seluruh kriteria evaluasi tugas:
-1. **Repository GitHub**: [github.com/alifrahman08/shopee-checkout-ux-redesign](https://github.com/alifrahman08/shopee-checkout-ux-redesign)
-2. **PRD Utama**: *Dokumen ini ([README.md](README.md)) dan arsip di [docs/PRD.md](docs/PRD.md)*
-3. **Changelog**: [CHANGELOG.md](CHANGELOG.md)
-4. **UX Skill Lengkap**: [UX_SKILL.md](UX_SKILL.md) *(Evaluasi 10 Heuristik Nielsen, Hukum UX, & Hierarki Visual)*
-5. **Catatan Kolaborasi Agent AI**: [AGENT.md](AGENT.md) *(Log Prompt, Peran Agent, & Integritas Data)*
-6. **Source Code & Live Deployment**: [Next.js App di Vercel](https://shopee-checkout-ux-redesign.vercel.app)
+## 📌 Navigasi Dokumen Evaluasi (PRD + UX Skill + Pengujian UX)
+1. **PRD Utama**: Dokumen ini (`README.md`) & [docs/PRD.md](docs/PRD.md)
+2. **Changelog**: [CHANGELOG.md](CHANGELOG.md)
+3. **Acceptance Criteria**: [ACCEPTANCE-CRITERIA.md](ACCEPTANCE-CRITERIA.md)
+4. **Agents Log**: [AGENTS.md](AGENTS.md)
+5. **Design System**: [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md)
+6. **Interaction Specification**: [INTERACTION-SPEC.md](INTERACTION-SPEC.md)
+7. **UX Specification**: [UX-SPEC.md](UX-SPEC.md) *(serta [UX_SKILL.md](UX_SKILL.md))*
+8. **Pengujian UX & Analisa SUS (`n = 4`)**: [Folder `pengujian-ux/`](pengujian-ux/README.md)
+9. **Live Web Prototype**: [https://shopee-checkout-ux-redesign.vercel.app/](https://shopee-checkout-ux-redesign.vercel.app/)
 
 ---
 
@@ -119,7 +121,7 @@ Menghadirkan alur checkout yang transparan dan terstruktur dengan menonjolkan **
 
 ## 6. 🎨 Penerapan UX Skill & Evaluasi Usabilitas (Ringkasan)
 
-Seluruh prinsip Rekayasa Interaksi telah diterapkan secara mendalam. Rincian lengkap tersedia di dokumen **[UX_SKILL.md](UX_SKILL.md)**:
+Seluruh prinsip Rekayasa Interaksi dijabarkan secara terstruktur di **[UX-SPEC.md](UX-SPEC.md)**, **[DESIGN-SYSTEM.md](DESIGN-SYSTEM.md)**, **[INTERACTION-SPEC.md](INTERACTION-SPEC.md)**, dan **[ACCEPTANCE-CRITERIA.md](ACCEPTANCE-CRITERIA.md)**:
 1. **10 Heuristik Usabilitas Nielsen**:
    - *Visibility of System Status*: Step progress bar 5 langkah & kalkulasi reaktif instan.
    - *User Control & Freedom*: Navigasi kembali tanpa kehilangan data, tombol Reset Demo.
@@ -133,16 +135,40 @@ Seluruh prinsip Rekayasa Interaksi telah diterapkan secara mendalam. Rincian len
 
 ---
 
-## 7. 🤖 Catatan Kolaborasi AI Agent (Ringkasan)
+## 7. ⚖️ Perbandingan: PRD Only vs PRD + UX Skill
 
-Proyek ini dikembangkan melalui kemitraan antara mahasiswa dan **Antigravity AI Assistant (Google DeepMind)**. Rincian lengkap tersedia di dokumen **[AGENT.md](AGENT.md)**:
-- **Peran**: UX Architect, Frontend Engineer Next.js/Tailwind, State Management, dan QA Tester.
-- **Integritas Data**: Menggunakan simulasi mock data yang konsisten, tanpa deceptive patterns, dan transparansi rumus 100%.
-- **Self-Correction**: Penyesuaian layout bottom-bar ke dalam mobile chassis serta otomatisasi testing build.
+Berikut perbedaan nyata antara pengerjaan berbasis **PRD Only** dengan pendekatan **PRD + UX Skill**:
+
+| Aspek Perbandingan | Pendekatan PRD Only | Pendekatan PRD + UX Skill |
+| :--- | :--- | :--- |
+| **Fokus Utama** | Kelengkapan fitur fungsional (ada layar keranjang, checkout, rincian, konfirmasi, dan sukses). | Pengalaman pengguna (*checkout anxiety reduction*), keterbacaan angka, efisiensi kognitif, dan pencegahan error. |
+| **Kelengkapan Spesifikasi** | Hanya `README.md` (PRD), `CHANGELOG.md`, dan source code fungsional. | Dilengkapi `ACCEPTANCE-CRITERIA.md`, `AGENTS.md`, `DESIGN-SYSTEM.md`, `INTERACTION-SPEC.md`, dan `UX-SPEC.md`. |
+| **Hierarki Visual Layar 3** | Total pembayaran ditampilkan sebagai satu baris standar di akhir daftar harga. | Total Akhir ditonjolkan dengan **Hero Card gradien oranye (`#EE4D2D`)**, tipografi `text-3xl font-black`, serta badge hijau *"Kamu Hemat"*. |
+| **Transparansi Perhitungan** | Hanya menampilkan angka subtotal, ongkir, diskon, dan total secara statis. | Ditambah modal edukatif **Cara Hitung / Transparansi Rincian Harga** yang membongkar rumus kalkulasi dan memisahkan diskon ongkir vs diskon produk. |
+| **Ergonomi & Layout Mobile** | Tombol aksi mengikuti alur scroll biasa atau mengambang di luar area fokus. | Action bar dikunci (`sticky bottom-0`) di dalam chassis ponsel (*Thumb Zone* — Fitts's Law) dengan tinggi sentuh memadai. |
+| **Error Prevention** | Validasi dasar agar form tidak kosong saat dikirim. | Pencegahan checkout kosong (disabled button), validasi kategori/metode bayar dengan alert kontras, plus dialog konfirmasi akhir sebelum bayar. |
+| **Evaluasi & Iterasi** | Sebatas checklist fitur berjalan (*functional verification*). | Diukur langsung melalui Google Form (`SUS` & evaluasi fitur di `pengujian-ux/`), menghasilkan temuan empiris (*average SUS 61.25*) untuk perbaikan berikutnya. |
 
 ---
 
-## 8. 💻 Teknologi yang Digunakan
+## 8. 📊 Pengujian UX & Analisa Hasil (`pengujian-ux/`)
+
+Seluruh dokumentasi pengujian pengguna (*Google Form kuesioner, bukti penyebaran/timestamp, analisa skor SUS dari 4 responden riil, dan analisa UX*) tersedia di folder **[pengujian-ux/](pengujian-ux/README.md)**:
+- **Completion Rate Tugas Checkout**: `100%` (`4/4` responden berhasil menyelesaikan alur; 75% tanpa kesulitan, 25% sempat bingung).
+- **Rata-rata Skor SUS**: **`61.25`** (`R1: 47.5`, `R2: 60.0`, `R3: 50.0`, `R4: 87.5`).
+- **Rata-rata Skor 8 Aspek Fitur Layar 3**: **`3.88 / 5.00`** (tertinggi pada kerapian komponen biaya `4.25` dan alur antar halaman `4.25`; terendah pada pengurangan rasa ragu biaya tersembunyi `3.50` dan kejelasan awal tombol *Cara Hitung*).
+
+---
+
+## 9. 🤖 Catatan Kolaborasi AI Agent (Ringkasan)
+
+Proyek ini dikembangkan melalui kemitraan antara mahasiswa dan **Antigravity AI Assistant (Google DeepMind)**. Rincian lengkap tersedia di dokumen **[AGENTS.md](AGENTS.md)**:
+- **Peran**: Product Architect, UX/UI Designer, Frontend Engineer Next.js/Tailwind, State Management, dan QA & Usability Analyst.
+- **Integritas Data**: Menggunakan simulasi mock data yang konsisten dan mengolah hasil kuesioner riil tanpa rekayasa nilai.
+
+---
+
+## 10. 💻 Teknologi yang Digunakan
 
 - **Framework**: Next.js 14 (App Router)
 - **Library Antarmuka**: React 18, TypeScript
@@ -153,7 +179,7 @@ Proyek ini dikembangkan melalui kemitraan antara mahasiswa dan **Antigravity AI 
 
 ---
 
-## 9. 🚀 Panduan Menjalankan Proyek Secara Lokal
+## 11. 🚀 Panduan Menjalankan Proyek Secara Lokal
 
 ### Prasyarat:
 - Node.js versi 18.17.0 atau lebih baru
