@@ -1,9 +1,11 @@
 # Lembar Kerja Tugas 13 — Uji Kegunaan (Usability Testing)
 > **Mata Kuliah**: Rekayasa Interaksi (UX)  
 > **Mahasiswa**: ALIF NOOR RAHMAN HAMID (`202310370311273`)  
-> **Periode Pelaksanaan (Durasi 1 Minggu)**: 7 – 13 Desember 2026 (Tanggal Analisis: 11 Desember 2026)  
+> **Periode Pelaksanaan (Durasi 1 Minggu)**: 7 – 15 Desember 2026 (Tanggal Analisis: 15 Desember 2026)  
+> **Link GitHub Project PRD (PRD Only)**: [https://github.com/alifrahman08/shopee-checkout-ux-redesign/tree/prd-only](https://github.com/alifrahman08/shopee-checkout-ux-redesign/tree/prd-only)  
+> **Link GitHub Project PRD + UX Skill**: [https://github.com/alifrahman08/shopee-checkout-ux-redesign](https://github.com/alifrahman08/shopee-checkout-ux-redesign)  
+> **Link Pengujian UX**: [https://github.com/alifrahman08/shopee-checkout-ux-redesign/tree/main/pengujian-ux](https://github.com/alifrahman08/shopee-checkout-ux-redesign/tree/main/pengujian-ux)  
 > **Link Prototype Live**: [https://shopee-checkout-ux-redesign.vercel.app/](https://shopee-checkout-ux-redesign.vercel.app/)  
-> **Repository GitHub**: [https://github.com/alifrahman08/shopee-checkout-ux-redesign](https://github.com/alifrahman08/shopee-checkout-ux-redesign)  
 > **File Pengumpulan Word**: [202310370311273_ALIF NOOR RAHMAN HAMID_Worksheet13_UsabilityTesting.docx](../worrksheet/202310370311273_ALIF%20NOOR%20RAHMAN%20HAMID_Worksheet13_UsabilityTesting.docx)
 
 ---
@@ -110,3 +112,17 @@
 | **3. Butuh waktu memahami voucher & diskon (Low)** | Pengguna membedakan secara manual mana potongan ongkos kirim dan mana diskon harga barang. | Berikan badge kategori tegas (*"Potongan Ongkir"* vs *"Diskon Belanja"*) dan tampilkan status syarat minimum belanja secara langsung. |
 | **4. Ragu saat memilih metode pembayaran (Low)** | Biaya penanganan/admin tiap metode baru terasa jelas setelah dipilih atau masuk ke modal konfirmasi. | Tampilkan nominal biaya admin (misal *"Gratis Admin"* vs *"+Rp1.000"*) dengan warna hijau/oranye tepat di kartu pilihan metode. |
 | **5. Butuh waktu memahami informasi pembayaran akhir (Medium)** | Tabel rincian bawah memiliki bobot huruf seragam antara item penambah dan item pengurang. | Gunakan warna hijau untuk item pengurang (`-Diskon/Koin`), garis pemisah tegas, serta tebalkan baris *"Total Akhir yang Harus Dibayar"*. |
+
+---
+
+## 6. Analisa Hasil Kuesioner Google Form & SUS (`n = 4` Responden Riil, 15 Des 2026)
+
+| Responden | Timestamp Masuk | Hasil Tugas Prototype | Skor SUS | Rata-rata Fitur (D1–D8) |
+| :---: | :---: | :--- | :---: | :---: |
+| **R1** | `12/15/2026 14:00:29` | Berhasil tetapi sempat bingung | **47.5** | `3.00 / 5.00` |
+| **R2** | `12/15/2026 16:09:55` | Berhasil tanpa kesulitan | **60.0** | `4.00 / 5.00` |
+| **R3** | `12/15/2026 17:15:29` | Berhasil tanpa kesulitan | **50.0** | `3.50 / 5.00` |
+| **R4** | `12/15/2026 20:30:44` | Berhasil tanpa kesulitan | **87.5** | `5.00 / 5.00` |
+| **Rata-rata** | **15 Des 2026 (`n = 4`)** | **100% Selesai (75% Lancar, 25% Bingung)** | **61.25** | **3.88 / 5.00** |
+
+Rincian perhitungan, data mentah CSV, dan analisa UX lengkap tersedia di [pengujian-ux/README.md](../pengujian-ux/README.md).
